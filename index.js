@@ -1,41 +1,19 @@
-const whoGet = () => {
-  let who = ["The dog", "My grandma", "The mailman", "My bird"];
-
-  return who[Math.floor(Math.random() * who.length)];
+let WHO_LIST = ["The dog", "My grandma", "The mailman", "My bird"];
+let ACTION_LIST = ["ate", "peed", "crushed", "broke"];
+let WHAT_LIST = ["my homework", "my phone", "the car"];
+let WHEN_LIST = ["before the class","when I was sleeping","while I was exercising","during my lunch","while I was praying",];
+const elementGet = (list) => {
+  const elementRandomIndex = [Math.floor(Math.random() * list.length)];
+  const element = list[elementRandomIndex];
+  return element;
 };
-
-const actionGet = () => {
-  let action = ["ate", "peed", "crushed", "broke"];
-
-  return action[Math.floor(Math.random() * action.length)];
-};
-
-const whatGet = () => {
-  let what = ["my homework", "my phone", "the car"];
-
-  return what[Math.floor(Math.random() * what.length)];
-};
-
-const whenGet = () => {
-  let when = [
-    "before the class",
-    "when I was sleeping",
-    "while I was exercising",
-    "during my lunch",
-    "while I was praying",
-  ];
-
-  return when[Math.floor(Math.random() * when.length)];
-};
-
 const generateExcuse = () => {
-  let whoGetFunction = whoGet();
-  let actionGetFunction = actionGet();
-  let whatGetFunction = whatGet();
-  let whenGetFunction = whenGet();
+  let whoGetFunction = elementGet(WHO_LIST);
+  let actionGetFunction = elementGet(ACTION_LIST);
+  let whatGetFunction = elementGet(WHAT_LIST);
+  let whenGetFunction = elementGet(WHEN_LIST);
   return `${whoGetFunction} ${actionGetFunction} ${whatGetFunction} ${whenGetFunction}.`;
 };
-
 window.onload = () => {
   const letGenerateExcuse = generateExcuse();
   document.getElementById("excuse").textContent = letGenerateExcuse;
